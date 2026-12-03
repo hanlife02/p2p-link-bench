@@ -59,3 +59,21 @@ p2p-link env --config my.local.json
 p2p-link bench --config my.local.json --out-json results/latest-run.json --report-md results/report.md --sanitize
 p2p-link report --input results/latest-run.json --output shared-report.md --sanitize
 ```
+
+---
+
+## 日常连接方式（SSH / SOCKS5 / macOS 屏幕共享）
+
+部署常驻 `LaunchAgent` 后，本机所有连接均填写本地入口，底层自动优先走 **IPv6 P2P 直连**：
+
+| 用途 | 填写地址 / 命令 | 说明与协议边界 |
+| :--- | :--- | :--- |
+| **SSH / SCP / Rsync** | `ssh <peer>` | 由 `~/.ssh/config` `ProxyCommand` 自动触发 `p2p-link ssh-proxy` |
+| **macOS 屏幕共享（标准模式）** | `vnc://127.0.0.1:15900` 或 `127.0.0.1:15900` | 由常驻 `forward` 转发至远端 TCP `5900`（支持标准 VNC；**不支持高性能模式**，因高性能模式强制依赖 UDP `5900–5902` 与直通三层虚拟网卡） |
+| **SOCKS5 代理访问** | `127.0.0.1:10822` | 经常驻 `socks5` 服务透明接入对端 `allowed_ports` 授权端口 |
+
+---
+
+## 版本管理（Versioning）
+
+本项目遵循 [Semantic Versioning](https://semver.org/)，统一通过 `Cargo.toml` 版本号、[CHANGELOG.md](CHANGELOG.md) 以及 Git Annotated Tags（`v0.1.0`、`v0.2.0`、`v0.3.0`）追踪演进历史。

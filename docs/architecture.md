@@ -1,6 +1,6 @@
 # Architecture: `p2p-link` Rust Engine (v0.3.0)
 
-`p2p-link-bench` 现已从早期 Python 原型重构为基于 **Rust + Tokio + Rustls** 的单二进制低内存架构（无运行时解释器依赖），完整保留经过实测验证的网络穿透规律与协议栈设计。
+`p2p-link` 是基于 **Rust + Tokio + Rustls** 的单二进制低内存 P2P 连接与传输压测底座（无任何解释器或运行时依赖），完整固化经过实测验证的网络穿透策略与协议栈设计。
 
 ---
 
