@@ -1,4 +1,6 @@
-# Architecture: `p2p-link` Rust Engine (v0.3.0)
+# Architecture: `p2p-link` Rust Engine (v0.3.x)
+
+[返回项目主页 (README)](../README.md)
 
 `p2p-link` 是基于 **Rust + Tokio + Rustls** 的单二进制低内存 P2P 连接与传输压测底座（无任何解释器或运行时依赖），完整固化经过实测验证的网络穿透策略与协议栈设计。
 
@@ -19,7 +21,7 @@
 
 ```text
 p2p-link-bench/
-├── Cargo.toml              # p2p-link v0.3.0 (tokio, tokio-rustls, socket2, clap, subtle)
+├── Cargo.toml              # p2p-link crate (tokio, tokio-rustls, socket2, clap, subtle)
 ├── Cargo.lock
 ├── src/
 │   ├── lib.rs              # #![deny(unsafe_op_in_unsafe_fn)] 与模块导出
