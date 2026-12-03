@@ -70,6 +70,39 @@ python3 bench.py report --input results/latest-run.json --output shared-report.m
 
 ---
 
+## 自动 P2P 连接引擎（`p2p-link`）
+
+测出 IPv6 P2P 直连优势后，`link/` 模块将其直接落地为**零手动执行的自动连接层**，挂载到 `~/.ssh/config` 的 `ProxyCommand` 上，让终端 `ssh`、`scp`、`rsync`、`ssh -L` 端口转发与 Antigravity / `darwin-bridge` 自动走同一套多级选路：
+
+1. **Tier 1 — IPv6 P2P 直连回调（~47 ms，100+ Mbps）**：通过云端极简信令通知对端，由对端经 `IPV6_BOUND_IF` 反向直连本机 `ipv6_secured` 临时端口（自动应对对端 NPTv6 前缀转换并绕开 TUN 代理）；
+2. **Tier 2 — 自建国内中继无缝接管**：无 IPv6 或被防火墙拦截时，在同一个信令连接内毫秒级切换为云端中继（如经原有 Trojan 隧道直通 `127.0.0.1:9443`），无需在云主机额外开放防火墙端口；
+3. **Tier 3 — 原有链路兜底（如 Tailscale SOCKS5）**：极端情况仍可平滑回落，不会使现有 SSH 失联。
+
+### 部署示例
+
+参考 `examples/link.*.example.json` 填写脱敏密钥与节点参数后：
+
+```bash
+# 1) 中转服务器上运行信令服务（推荐 systemd 常驻，仅监听 127.0.0.1:9443）
+python3 p2p_link.py signal --config /path/to/signal.json
+
+# 2) 远端 Mac 上运行常驻 Agent（推荐 LaunchAgent，受 allowed_ports 白名单保护）
+python3 p2p_link.py agent --config ~/.config/p2p-link/agent.json
+
+# 3) 本机 ~/.ssh/config 中配置对应主机：
+# Host my-remote-mac
+#     HostName 100.64.0.2
+#     User myuser
+#     ProxyCommand /path/to/p2p-link-bench/p2p_link.py ssh-proxy --config ~/.config/p2p-link/client.json --peer my-remote-mac --port %p --fallback-socks 127.0.0.1:6153 --fallback-host %h
+
+# 4) 可选：不经 SSH，直接通过 IPv6 P2P 转发远端屏幕共享 / VNC / HTTP 等端口
+python3 p2p_link.py forward --config ~/.config/p2p-link/client.json --peer my-remote-mac --target-port 5900 --listen 127.0.0.1:15900
+```
+
+> **提示**：测试实际走哪一级通路可在终端设置 `P2P_LINK_VERBOSE=1`；设置 `P2P_LINK_NO_IPV6=1` 可强制演练 Tier-2 中继切换。
+
+---
+
 ## 开发与测试
 
 ```bash

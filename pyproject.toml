@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "p2p-link-bench"
-version = "0.1.0"
-description = "Zero-dependency P2P & relay transport benchmark suite and Mac-to-Mac P2P remote desktop foundation."
+version = "0.2.0"
+description = "Zero-dependency P2P & relay transport benchmark suite and automatic IPv6 P2P connection layer for Mac-to-Mac remote access."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
@@ -21,6 +21,7 @@ Repository = "https://github.com/hanlife02/p2p-link-bench"
 
 [project.scripts]
 p2p-bench = "bench.cli:main"
+p2p-link = "link.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["bench*"]
+include = ["bench*", "link*"]

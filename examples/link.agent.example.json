@@ -1,0 +1,13 @@
+{
+  "peer": "my-remote-mac",
+  "auth_token": "replace-with-32-byte-hex-token",
+  "allowed_ports": [22, 5900],
+  "signal_mode": "trojan",
+  "signal_host": "127.0.0.1",
+  "signal_port": 9443,
+  "trojan_host": "203.0.113.10",
+  "trojan_port": 9090,
+  "trojan_sni": "relay.example.local",
+  "trojan_skip_verify": true,
+  "trojan_password": "replace-with-trojan-password"
+}

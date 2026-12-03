@@ -1,0 +1,5 @@
+{
+  "listen_host": "127.0.0.1",
+  "listen_port": 9443,
+  "auth_token": "replace-with-32-byte-hex-token"
+}
