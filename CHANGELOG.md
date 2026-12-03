@@ -2,6 +2,11 @@
 
 All notable changes to `p2p-link-bench` (`p2p-link`) are documented in this file following [Semantic Versioning](https://semver.org/).
 
+## [v0.3.1] - 2026-12-03
+
+### Added
+- **Agent Skill**：新增工作区技能 [.agents/skills/p2p-link/SKILL.md](.agents/skills/p2p-link/SKILL.md) 与排障参考手册 [.agents/skills/p2p-link/references/troubleshooting.md](.agents/skills/p2p-link/references/troubleshooting.md)，沉淀三端部署、诊断命令、macOS Screen Sharing `%3A`/高性能模式约束与隐私合规规范。
+
 ## [v0.3.0] - 2026-12-03
 
 ### Changed / Refactored

@@ -69,11 +69,21 @@ p2p-link report --input results/latest-run.json --output shared-report.md --sani
 | 用途 | 填写地址 / 命令 | 说明与协议边界 |
 | :--- | :--- | :--- |
 | **SSH / SCP / Rsync** | `ssh <peer>` | 由 `~/.ssh/config` `ProxyCommand` 自动触发 `p2p-link ssh-proxy` |
-| **macOS 屏幕共享（标准模式）** | `vnc://127.0.0.1:15900` 或 `127.0.0.1:15900` | 由常驻 `forward` 转发至远端 TCP `5900`（支持标准 VNC；**不支持高性能模式**，因高性能模式强制依赖 UDP `5900–5902` 与直通三层虚拟网卡） |
+| **macOS 屏幕共享（标准模式）** | `vnc://127.0.0.1:15900` 或 `open vnc://127.0.0.1:15900` | 由常驻 `forward` 转发至远端 TCP `5900`（支持标准 VNC，勿在旧卡片中直接编辑 `host:port`；**不支持高性能模式**，因高性能模式强制依赖 UDP `5900–5902` 与直通三层虚拟网卡） |
 | **SOCKS5 代理访问** | `127.0.0.1:10822` | 经常驻 `socks5` 服务透明接入对端 `allowed_ports` 授权端口 |
+
+---
+
+## Agent Skill
+
+仓库内置 Antigravity 规范技能：[`.agents/skills/p2p-link/SKILL.md`](.agents/skills/p2p-link/SKILL.md)（含排障参考 [`troubleshooting.md`](.agents/skills/p2p-link/references/troubleshooting.md)），可在任意本机全局安装供多工作区复用：
+
+```bash
+cp -R .agents/skills/p2p-link ~/.gemini/config/skills/
+```
 
 ---
 
 ## 版本管理（Versioning）
 
-本项目遵循 [Semantic Versioning](https://semver.org/)，统一通过 `Cargo.toml` 版本号、[CHANGELOG.md](CHANGELOG.md) 以及 Git Annotated Tags（`v0.1.0`、`v0.2.0`、`v0.3.0`）追踪演进历史。
+本项目遵循 [Semantic Versioning](https://semver.org/)，统一通过 `Cargo.toml` 版本号、[CHANGELOG.md](CHANGELOG.md) 以及 Git Annotated Tags（`v0.1.0`、`v0.2.0`、`v0.3.0`、`v0.3.1`）追踪演进历史。

@@ -1,6 +1,6 @@
 [package]
 name = "p2p-link"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 description = "Automatic IPv6 P2P remote connection daemon, SSH/SOCKS5/TCP proxy, and transport benchmark suite"
 license = "MIT"
