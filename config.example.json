@@ -1,0 +1,17 @@
+{
+  "peer_ssh": "my-remote-mac",
+  "peer_tailscale_ip": "",
+  "relay_label": "My Cloud Relay",
+  "relay_host": "203.0.113.10",
+  "relay_port": 9090,
+  "relay_sni": "relay.example.local",
+  "relay_password_env": "P2P_BENCH_RELAY_PASSWORD",
+  "relay_password_cmd": "",
+  "peer_socks_port": 7890,
+  "peer_mihomo_sock": "",
+  "stun_host": "stun.cloudflare.com",
+  "dns_resolver": "223.5.5.5",
+  "video_rates_p2p": [3, 15, 30],
+  "video_rates_relay": [3, 8],
+  "bw_seconds": 3.0
+}

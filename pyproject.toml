@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p2p-link-bench"
+version = "0.1.0"
+description = "Zero-dependency P2P & relay transport benchmark suite and Mac-to-Mac P2P remote desktop foundation."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+authors = [
+  { name = "Ethan" }
+]
+keywords = ["p2p", "benchmark", "ipv6", "stun", "tailscale", "remote-desktop", "macos"]
+
+[project.urls]
+Homepage = "https://github.com/hanlife02/p2p-link-bench"
+Repository = "https://github.com/hanlife02/p2p-link-bench"
+
+[project.scripts]
+p2p-bench = "bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bench*"]
